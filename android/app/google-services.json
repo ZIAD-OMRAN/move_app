@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "689553913926",
+    "project_id": "movesapp-46aba",
+    "storage_bucket": "movesapp-46aba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:689553913926:android:8e8aeb920d5f5aa3237247",
+        "android_client_info": {
+          "package_name": "com.example.move_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "689553913926-e9hj0vodef729vsahi3qsffakh53cqas.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCECrIXnSdnepqVTuPS-biKHzMmy36Mh8Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "689553913926-e9hj0vodef729vsahi3qsffakh53cqas.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

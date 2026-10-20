@@ -17,10 +17,10 @@ class _SplachScreenState extends State<SplachScreen> {
   void initState() {
     super.initState();
 
-    _NavigationScreen();
+    _navigationScreen();
   }
 
-  Future<void> _NavigationScreen() async {
+  Future<void> _navigationScreen() async {
     await Future.delayed(Duration(seconds: 3));
 
     final iscomplet = await onbordingcomplet();

@@ -3,5 +3,6 @@ abstract class RouteNames {
   static const String onbordingRoute = 'onbordingRoute';
   static const String login = 'login';
   static const String register = 'register';
+  static const String homepage = 'home';
   static const String forgetpassword = 'forgetpassword';
 }
