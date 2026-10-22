@@ -7,6 +7,7 @@ import 'package:move_app/core/validator.dart';
 import 'package:move_app/features/auth/domain/entities/user_entity.dart';
 import 'package:move_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:move_app/features/auth/presentation/widgets/acount_check.dart';
+import 'package:move_app/features/auth/presentation/widgets/avatar_pic.dart';
 import 'package:move_app/features/auth/presentation/widgets/text_field.dart';
 import 'package:move_app/features/onbording/presentation/widgets/textbutton.dart';
 
@@ -63,7 +64,11 @@ class _RegisterScreeenState extends State<RegisterScreeen> {
                 spacing: 20,
                 children: [
                   Gap(15.h),
-
+                  AvatarPicker(
+                    onAvatarSelected: (seed) {
+                      context.read<AuthCubit>().generateAvatar(seed);
+                    },
+                  ),
                   CustomTextField(
                     hintText: 'Name',
                     controller: _namecontroller,
@@ -117,6 +122,7 @@ class _RegisterScreeenState extends State<RegisterScreeen> {
                         );
                       }
                     },
+
                     child: Textbutton(
                       text: 'Create Account',
                       onTap: () {
@@ -125,7 +131,9 @@ class _RegisterScreeenState extends State<RegisterScreeen> {
                             UserEntity(
                               name: _namecontroller.text,
                               phone: _phonecontroller.text,
-                              avatar: '',
+                              avatar: context
+                                  .read<AuthCubit>()
+                                  .selectedAvatarSeed,
                             ),
                             _passwordcontroller.text,
                             _confirmpasswordcontroller.text,
@@ -135,6 +143,7 @@ class _RegisterScreeenState extends State<RegisterScreeen> {
                       },
                     ),
                   ),
+
                   AcountCheck(
                     longtext: 'Already Have Account ? ',
                     text: 'Login',

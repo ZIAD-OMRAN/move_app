@@ -32,9 +32,9 @@ class MyApp extends StatelessWidget {
     return ScreenUtilInit(
       designSize: const Size(430, 932),
       minTextAdapt: true,
-      splitScreenMode: true,
+      splitScreenMode: true, 
       child: BlocProvider(
-        create: (context) => getIt<AuthCubit>(),
+        create: (context) => getIt<AuthCubit>()..checklogin(),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           darkTheme: AppTheme.darkTheme,
@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
             RouteNames.login: (context) => LoginScreen(),
             RouteNames.forgetpassword: (context) => ForgetpasswordPage(),
             RouteNames.register: (context) => RegisterScreeen(),
-            RouteNames.homepage :(context) =>  Home()
+            RouteNames.homepage: (context) => Home(),
           },
         ),
       ),

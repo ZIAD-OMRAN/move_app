@@ -14,19 +14,33 @@ class AuthErorr extends AuthState {
   AuthErorr({required this.failure});
 }
 
-class AuthSucsess extends AuthState {
- 
+class AuthSucsess extends AuthState {}
 
-
-}
 class RegisterAuthErorr extends AuthState {
   final Failure failure;
 
   RegisterAuthErorr({required this.failure});
 }
 
-class RegisterAuthSucsess extends AuthState {
- 
+class RegisterAuthSucsess extends AuthState {}
 
+class Checklogin extends AuthState {
+  final bool isloged;
 
+  Checklogin({required this.isloged});
+}
+
+class Avatarloding extends AuthState {}
+
+class AvatarFailure extends AuthState {
+  final String erorr;
+
+  AvatarFailure({required this.erorr});
+
+}
+
+class Avatarsucsess extends AuthState {
+  final Avatar avatar;
+
+  Avatarsucsess({required this.avatar});
 }
