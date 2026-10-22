@@ -62,11 +62,11 @@ class AuthImplement implements AuthContract {
 
   @override
   Avatar generateAvatar(String seed) {
-  final style = Style.parse(adventurer);
+    final style = Style.parse(adventurer);
     return Avatar(style, {
       'seed': seed,
       'size': 128,
-      'backgroundColor': ['16161c'],
+      'backgroundColor': ['6C3B9E'],
       'hairColor': ['e5d7a3', 'b9a05f', 'afafaf', '85c2c6', 'dba3be'],
     });
   }

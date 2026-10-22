@@ -1,6 +1,7 @@
 import 'package:dicebear_core/dicebear_core.dart';
 import 'package:dicebear_styles/adventurer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as flutter;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:move_app/core/appcolors.dart';
@@ -60,6 +61,7 @@ class _AvatarPickerState extends State<AvatarPicker> {
               padding: const EdgeInsets.all(8.0),
               child: Container(
                 decoration: BoxDecoration(
+                  color: const flutter.Color.fromARGB(255, 1, 18, 32),
                   border: Border.all(
                     color: isSelected
                         ? Appcolor.secondarycolor
