@@ -93,15 +93,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       } else if (state is AuthSucsess) {
                         Navigator.pushReplacementNamed(
                           context,
-                          RouteNames.homepage,
+                          RouteNames.mianlyout,
                         );
                       }
                     },
                     child: Textbutton(
                       text: 'Login',
-                      onTap: () {
+                      onTap: () async {
                         if (_formKey.currentState!.validate()) {
-                          context.read<AuthCubit>().login(
+                          await context.read<AuthCubit>().login(
                             _emialcontroller.text,
                             _passwordcontroller.text,
                           );
@@ -120,7 +120,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   Textbutton(
                     image: SvgPicture.asset(Appimages.google),
                     text: 'Login With Google',
-                    onTap: () {},
+                    onTap: () async {
+                      await context.read<AuthCubit>().loginWithgoogle();
+                    },
                   ),
                 ],
               ),

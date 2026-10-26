@@ -3,11 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:move_app/core/appcolors.dart';
 
 class Textbutton extends StatelessWidget {
-  const Textbutton({super.key, this.onTap, this.text, this.image});
+  const Textbutton({this.color, super.key, this.onTap, this.text, this.image});
 
   final void Function()? onTap;
   final String? text;
   final Widget? image;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class Textbutton extends StatelessWidget {
         height: 55.h,
         width: 398.w,
         decoration: BoxDecoration(
-          color: Appcolor.secondarycolor,
+          color: color ?? Appcolor.secondarycolor,
           borderRadius: BorderRadius.circular(16.r),
         ),
         child: Row(

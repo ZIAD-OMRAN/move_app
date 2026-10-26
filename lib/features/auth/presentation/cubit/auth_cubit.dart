@@ -7,6 +7,7 @@ import 'package:move_app/core/network/response.dart';
 import 'package:move_app/features/auth/domain/entities/user_entity.dart';
 import 'package:move_app/features/auth/domain/usecases/avatar_usecase.dart';
 import 'package:move_app/features/auth/domain/usecases/caching_user.dart';
+import 'package:move_app/features/auth/domain/usecases/googl_sing.dart';
 import 'package:move_app/features/auth/domain/usecases/login_usecase.dart';
 import 'package:move_app/features/auth/domain/usecases/register_usecase.dart';
 
@@ -17,6 +18,7 @@ class AuthCubit extends Cubit<AuthState> {
   final LoginUsecase _loginUsecase;
   final RegisterUsecase _register;
   final CachingUser _cachingUser;
+  final GooglSing _googlSing;
   final GenertaeAvatarUsecase _avatarUsecase;
 
   AuthCubit({
@@ -24,6 +26,7 @@ class AuthCubit extends Cubit<AuthState> {
     required RegisterUsecase register,
     required CachingUser cachingUser,
     required this._avatarUsecase,
+    required this._googlSing,
   }) : _loginUsecase = loginUsecase,
        _register = register,
        _cachingUser = cachingUser,
@@ -39,11 +42,39 @@ class AuthCubit extends Cubit<AuthState> {
     switch (response) {
       case Sucsess():
         AppLogger.logger.i('Login successful');
-        emit(AuthSucsess());
+        emit(AuthSucsess(user: response.data));
 
       case FalierResponse():
-        AppLogger.logger.e('Login failed: ${response.failure}');
+        AppLogger.logger.e('Login failed: ${response.failure.errorCode}');
         emit(AuthErorr(failure: response.failure));
+    }
+  }
+
+  Future<void> loginWithgoogle() async {
+    AppLogger.logger.i('Login started');
+
+    emit(Authloading());
+
+    try {
+      final response = await _googlSing();
+
+      switch (response) {
+        case Sucsess():
+          AppLogger.logger.i('Login successful');
+          emit(AuthSucsess(user: response.data));
+
+        case FalierResponse():
+          AppLogger.logger.e('Login failed: ${response.failure}');
+          emit(AuthErorr(failure: response.failure));
+      }
+    } catch (e, stackTrace) {
+      AppLogger.logger.e(
+        'Google login failed in repository',
+        error: e,
+        stackTrace: stackTrace,
+      );
+
+      emit(AuthErorr(failure: Failure.handleError(e)));
     }
   }
 

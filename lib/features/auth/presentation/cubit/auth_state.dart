@@ -14,7 +14,11 @@ class AuthErorr extends AuthState {
   AuthErorr({required this.failure});
 }
 
-class AuthSucsess extends AuthState {}
+class AuthSucsess extends AuthState {
+  final UserEntity user;
+
+  AuthSucsess({required this.user});
+}
 
 class RegisterAuthErorr extends AuthState {
   final Failure failure;
@@ -22,7 +26,10 @@ class RegisterAuthErorr extends AuthState {
   RegisterAuthErorr({required this.failure});
 }
 
-class RegisterAuthSucsess extends AuthState {}
+class RegisterAuthSucsess extends AuthState {
+
+  
+}
 
 class Checklogin extends AuthState {
   final bool isloged;

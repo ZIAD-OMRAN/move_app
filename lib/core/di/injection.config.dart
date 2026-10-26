@@ -22,12 +22,12 @@ import 'package:move_app/features/auth/data/repositories/auth_implement.dart'
     as _i469;
 import 'package:move_app/features/auth/domain/repositories/auth_contrandt.dart'
     as _i139;
-import 'package:move_app/features/auth/domain/usecases/Avatar_usecase.dart'
-    as _i508;
 import 'package:move_app/features/auth/domain/usecases/avatar_usecase.dart'
     as _i425;
 import 'package:move_app/features/auth/domain/usecases/caching_user.dart'
     as _i1043;
+import 'package:move_app/features/auth/domain/usecases/googl_sing.dart'
+    as _i400;
 import 'package:move_app/features/auth/domain/usecases/login_usecase.dart'
     as _i679;
 import 'package:move_app/features/auth/domain/usecases/register_usecase.dart'
@@ -50,12 +50,6 @@ extension GetItInjectableX on _i174.GetIt {
         cache: gh<_i312.Cachingsource>(),
       ),
     );
-    gh.factory<_i508.GenertaeAvatarUsecase>(
-      () => _i508.GenertaeAvatarUsecase(contract: gh<_i139.AuthContract>()),
-    );
-    gh.factory<_i508.GetAvatarUsecase>(
-      () => _i508.GetAvatarUsecase(contract: gh<_i139.AuthContract>()),
-    );
     gh.factory<_i425.GenertaeAvatarUsecase>(
       () => _i425.GenertaeAvatarUsecase(contract: gh<_i139.AuthContract>()),
     );
@@ -71,12 +65,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i107.RegisterUsecase>(
       () => _i107.RegisterUsecase(contract: gh<_i139.AuthContract>()),
     );
+    gh.factory<_i400.GooglSing>(
+      () => _i400.GooglSing(authContract: gh<_i139.AuthContract>()),
+    );
     gh.lazySingleton<_i233.AuthCubit>(
       () => _i233.AuthCubit(
         loginUsecase: gh<_i679.LoginUsecase>(),
         register: gh<_i107.RegisterUsecase>(),
         cachingUser: gh<_i1043.CachingUser>(),
         avatarUsecase: gh<_i425.GenertaeAvatarUsecase>(),
+        googlSing: gh<_i400.GooglSing>(),
       ),
     );
     return this;

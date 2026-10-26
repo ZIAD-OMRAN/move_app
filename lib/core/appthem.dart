@@ -3,6 +3,20 @@ import 'package:move_app/core/appcolors.dart';
 
 abstract class AppTheme {
   static ThemeData darkTheme = ThemeData(
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      type: BottomNavigationBarType.fixed,
+      unselectedItemColor: Colors.white,
+      selectedItemColor: Appcolor.secondarycolor,
+      backgroundColor: Appcolor.graycolor,
+      enableFeedback: false,
+      showSelectedLabels: false,
+      showUnselectedLabels: false,
+      
+    
+      
+     
+    ),
+
     splashFactory: NoSplash.splashFactory,
     colorScheme: ColorScheme.fromSeed(
       seedColor: Appcolor.miancolor,

@@ -16,7 +16,7 @@ class SplachScreen extends StatelessWidget {
       listener: (context, state) async {
         if (state is Checklogin) {
           if (state.isloged) {
-            Navigator.pushReplacementNamed(context, RouteNames.forgetpassword);
+            Navigator.pushReplacementNamed(context, RouteNames.mianlyout);
           } else {
             final iscomplet = await onbordingcomplet();
             if (!context.mounted) return;

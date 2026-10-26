@@ -17,4 +17,5 @@ abstract class AuthContract {
 
   Avatar generateAvatar(String seed);
   Future<String> getavater(String seed);
+ Future<Respons<UserEntity>>  loginWithgoogle();
 }
