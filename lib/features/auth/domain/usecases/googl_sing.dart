@@ -8,5 +8,6 @@ class GooglSing {
   final AuthContract _authContract;
 
   GooglSing({required this._authContract});
- Future<Respons<UserEntity>> call() async=>await _authContract.loginWithgoogle();
+  Future<Respons<UserEntity>> call() async =>
+      await _authContract.loginWithgoogle();
 }

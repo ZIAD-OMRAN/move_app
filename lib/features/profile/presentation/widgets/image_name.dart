@@ -6,22 +6,19 @@ class ProfileUser extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Column(
-                          spacing: 10.h,
-                          children: [
-                            Image.asset(
-                              'assets/images/profileimage.png',
-                              height: 111.h,
-                            ),
-                            Text(
-                              'Ziad omran',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20.sp,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        );
+    return Column(
+      spacing: 10.h,
+      children: [
+        Image.asset('assets/images/profileimage.png', height: 111.h),
+        Text(
+          'Ziad omran',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 20.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    );
   }
 }

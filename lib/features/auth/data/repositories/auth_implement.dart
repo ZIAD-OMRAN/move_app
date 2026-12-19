@@ -77,8 +77,8 @@ class AuthImplement implements AuthContract {
   }
 
   @override
-  Future<Respons<UserEntity>> loginWithgoogle()async {
-  try {
+  Future<Respons<UserEntity>> loginWithgoogle() async {
+    try {
       final user = await source.loginWithGoogle();
       if (user == null) {
         return FalierResponse(
@@ -90,7 +90,7 @@ class AuthImplement implements AuthContract {
       } else {
         if (user.uid != null) {
           getavater(user.avatar!);
-         await _cache.writeChachingUser(user.uid);
+          await _cache.writeChachingUser(user.uid);
         }
         return Sucsess<UserEntity>(user);
       }

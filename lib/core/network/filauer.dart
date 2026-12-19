@@ -1,14 +1,10 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 
 abstract class Failure {
   final String errorMessage;
   final String errorCode;
 
-  Failure({
-    required this.errorMessage,
-    required this.errorCode,
-  });
+  Failure({required this.errorMessage, required this.errorCode});
 
   @override
   String toString() => errorMessage;
@@ -87,29 +83,17 @@ abstract class Failure {
 }
 
 class AuthError extends Failure {
-  AuthError({
-    required super.errorMessage,
-    required super.errorCode,
-  });
+  AuthError({required super.errorMessage, required super.errorCode});
 }
 
 class NetworkError extends Failure {
-  NetworkError({
-    required super.errorMessage,
-    required super.errorCode,
-  });
+  NetworkError({required super.errorMessage, required super.errorCode});
 }
 
 class FirebaseError extends Failure {
-  FirebaseError({
-    required super.errorMessage,
-    required super.errorCode,
-  });
+  FirebaseError({required super.errorMessage, required super.errorCode});
 }
 
 class FailureModel extends Failure {
-  FailureModel({
-    required super.errorMessage,
-    required super.errorCode,
-  });
+  FailureModel({required super.errorMessage, required super.errorCode});
 }

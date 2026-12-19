@@ -1,6 +1,6 @@
 part of 'home_cubit.dart';
 
-abstract class HomeState extends Equatable {
+sealed  class HomeState extends Equatable {
   const HomeState();
 
   @override
@@ -8,3 +8,15 @@ abstract class HomeState extends Equatable {
 }
 
 class HomeInitial extends HomeState {}
+class Homeloading extends HomeState {}
+
+class HomeError extends HomeState {
+  final String message;
+
+  const HomeError({required this.message});
+}
+
+class Homesucsess extends HomeState {
+  final List<Moveentity> moveentity;
+  const Homesucsess({required this.moveentity});
+}

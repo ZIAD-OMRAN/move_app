@@ -14,7 +14,7 @@ class TextbuttonBorderd extends StatelessWidget {
         alignment: Alignment.center,
         height: 55.h,
         width: 398.w,
-        
+
         decoration: BoxDecoration(
           color: Appcolor.miancolor,
           border: Border.all(color: Appcolor.secondarycolor),

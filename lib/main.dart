@@ -52,7 +52,7 @@ class MyApp extends StatelessWidget {
             RouteNames.register: (context) => RegisterScreeen(),
             RouteNames.homepage: (context) => Home(),
             RouteNames.mianlyout: (context) => Layout(),
-            RouteNames.profile :(context) => ProfilePage()
+            RouteNames.profile: (context) => ProfilePage(),
           },
         ),
       ),

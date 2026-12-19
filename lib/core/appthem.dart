@@ -11,10 +11,6 @@ abstract class AppTheme {
       enableFeedback: false,
       showSelectedLabels: false,
       showUnselectedLabels: false,
-      
-    
-      
-     
     ),
 
     splashFactory: NoSplash.splashFactory,

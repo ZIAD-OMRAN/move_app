@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:move_app/core/appcolors.dart';
+import 'package:move_app/core/di/injection.dart';
+import 'package:move_app/features/home/presentation/cubit/home_cubit.dart';
+import 'package:move_app/features/home/presentation/pages/home.dart';
 import 'package:move_app/features/profile/presentation/pages/profile.dart';
+import 'package:move_app/features/search/presentation/cubit/search_cubit.dart';
+import 'package:move_app/features/search/presentation/pages/search_screen.dart';
 
 class Layout extends StatefulWidget {
   const Layout({super.key});
@@ -14,10 +20,15 @@ class _LayoutState extends State<Layout> {
   int selectedindex = 0;
 
   List page = [
-    Container(color: Colors.amber),
+    BlocProvider(
+      create: (context) => getIt<HomeCubit>()..getMoviesList(),
+      child: const Home(),
+    ),
 
-    Container(color: Colors.red),
-    Container(color: Colors.white),
+    BlocProvider(
+      create: (context) => getIt<SearchCubit>(),
+      child:const SearchScreen(),
+    ),
     ProfilePage(),
   ];
   @override

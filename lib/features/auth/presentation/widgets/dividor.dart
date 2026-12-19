@@ -6,32 +6,32 @@ class Dividors extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return   Row(
-                children: [
-                  const Expanded(
-                    child: Divider(
-                      color: Appcolor.secondarycolor,
-                      endIndent: 20,
-                      indent: 30,
-                    ),
-                  ),
+    return Row(
+      children: [
+        const Expanded(
+          child: Divider(
+            color: Appcolor.secondarycolor,
+            endIndent: 20,
+            indent: 30,
+          ),
+        ),
 
-                  const Text(
-                    'OR',
-                    style: TextStyle(
-                      color: Appcolor.secondarycolor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+        const Text(
+          'OR',
+          style: TextStyle(
+            color: Appcolor.secondarycolor,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
 
-                  const Expanded(
-                    child: Divider(
-                      color: Appcolor.secondarycolor,
-                      indent: 20,
-                      endIndent: 30,
-                    ),
-                  ),
-                ],
-              );
+        const Expanded(
+          child: Divider(
+            color: Appcolor.secondarycolor,
+            indent: 20,
+            endIndent: 30,
+          ),
+        ),
+      ],
+    );
   }
 }

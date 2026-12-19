@@ -9,7 +9,7 @@ class Usermodel extends UserEntity {
     required super.name,
     required super.phone,
     required super.avatar,
-     this.email,
+    this.email,
   });
 
   // Convert JSON/Map to Usermodel
